@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Helper Mascot with Speech Bubble and Action Button -->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/helper_root"
+    android:layout_width="wrap_content"
+    android:layout_height="wrap_content"
+    android:clipChildren="false"
+    android:clipToPadding="false">
+
+    <LinearLayout
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:gravity="bottom"
+        android:clipChildren="false"
+        android:clipToPadding="false">
+
+        <!-- Speech Bubble -->
+        <LinearLayout
+            android:id="@+id/helper_bubble"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:maxWidth="240dp"
+            android:background="@drawable/bg_helper_bubble"
+            android:orientation="vertical"
+            android:padding="12dp"
+            android:layout_marginEnd="-12dp"
+            android:layout_marginBottom="24dp"
+            android:elevation="4dp">
+
+            <TextView
+                android:id="@+id/helper_title"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="⚠️ SYSTEM ALERT"
+                android:textColor="@color/neon_red"
+                android:textSize="12sp"
+                android:textStyle="bold"
+                android:fontFamily="monospace"
+                android:layout_marginBottom="4dp"/>
+
+            <TextView
+                android:id="@+id/helper_message"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                tools:text="An error has occurred in the mainframe!"
+                android:textColor="@color/text_primary"
+                android:textSize="12sp"
+                android:fontFamily="monospace"
+                android:lineSpacingExtra="2dp"/>
+
+            <!-- Solve Button inside bubble -->
+            <Button
+                android:id="@+id/btn_helper_action"
+                android:layout_width="wrap_content"
+                android:layout_height="36dp"
+                android:layout_marginTop="8dp"
+                android:layout_gravity="end"
+                android:text="🛠️ FIX NOW"
+                android:textColor="@color/bg_dark"
+                android:textSize="11sp"
+                android:textStyle="bold"
+                android:fontFamily="monospace"
+                android:background="@drawable/btn_primary"
+                android:paddingHorizontal="12dp"
+                android:minWidth="80dp"
+                android:stateListAnimator="@null"/>
+        </LinearLayout>
+
+        <!-- Mascot Avatar -->
+        <FrameLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:elevation="8dp">
+
+            <View
+                android:layout_width="56dp"
+                android:layout_height="56dp"
+                android:background="@drawable/bg_glow_circle"
+                android:backgroundTint="@color/bg_card"/>
+
+            <TextView
+                android:id="@+id/helper_avatar"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center"
+                android:text="🤖"
+                android:textSize="32sp"/>
+        </FrameLayout>
+    </LinearLayout>
+</FrameLayout>

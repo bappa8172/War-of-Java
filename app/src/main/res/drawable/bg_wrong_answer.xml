@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Wrong Answer - Error Shake -->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- Red glow -->
+    <item android:bottom="-6dp" android:left="-6dp" android:right="-6dp" android:top="-6dp">
+        <shape android:shape="rectangle">
+            <corners android:radius="16dp"/>
+            <solid android:color="#50FF3366"/>
+        </shape>
+    </item>
+    
+    <!-- Main body -->
+    <item>
+        <shape android:shape="rectangle">
+            <corners android:radius="12dp"/>
+            <gradient
+                android:angle="135"
+                android:startColor="#201010"
+                android:endColor="#180808"
+                android:type="linear"/>
+        </shape>
+    </item>
+    
+    <!-- Red border -->
+    <item>
+        <shape android:shape="rectangle">
+            <corners android:radius="12dp"/>
+            <stroke android:width="3dp" android:color="#FF3366"/>
+        </shape>
+    </item>
+</layer-list>

@@ -1,0 +1,143 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/pause_overlay"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/bg_overlay_dark"
+    android:clickable="true"
+    android:focusable="true"
+    android:visibility="gone">
+
+    <!-- ═══════════════════════════════════════════════════════════════════
+         PAUSE MENU CARD - Modern glass design
+         ═══════════════════════════════════════════════════════════════════ -->
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="320dp"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center"
+        android:background="@drawable/bg_card_glass"
+        android:padding="@dimen/padding_card_large"
+        android:elevation="@dimen/elevation_modal">
+
+        <!-- Header with Icon -->
+        <LinearLayout
+            android:id="@+id/pause_header"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:gravity="center"
+            android:layout_marginBottom="@dimen/spacing_xxl"
+            app:layout_constraintTop_toTopOf="parent">
+
+            <!-- Pause Icon -->
+            <FrameLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="@dimen/spacing_lg">
+
+                <View
+                    android:layout_width="72dp"
+                    android:layout_height="72dp"
+                    android:background="@drawable/bg_glow_circle"
+                    android:backgroundTint="@color/cyber_cyan_glow"/>
+
+                <ImageView
+                    android:layout_width="@dimen/icon_xl"
+                    android:layout_height="@dimen/icon_xl"
+                    android:layout_gravity="center"
+                    android:src="@drawable/ic_pause"
+                    app:tint="@color/cyber_cyan"/>
+            </FrameLayout>
+
+            <!-- Title -->
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/pause_title"
+                android:textColor="@color/cyber_cyan"
+                android:textSize="@dimen/text_title"
+                android:textStyle="bold"
+                android:fontFamily="monospace"
+                android:letterSpacing="0.1"
+                android:shadowColor="@color/cyber_cyan_glow"
+                android:shadowRadius="10"/>
+
+            <!-- Subtitle -->
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/spacing_xs"
+                android:text="@string/pause_subtitle"
+                android:textColor="@color/text_tertiary"
+                android:textSize="@dimen/text_sm"
+                android:fontFamily="monospace"/>
+        </LinearLayout>
+
+        <!-- Divider -->
+        <View
+            android:id="@+id/pause_divider"
+            android:layout_width="match_parent"
+            android:layout_height="1dp"
+            android:background="@color/text_disabled"
+            android:alpha="0.3"
+            android:layout_marginTop="@dimen/spacing_lg"
+            app:layout_constraintTop_toBottomOf="@id/pause_header"/>
+
+        <!-- ─────────────────────────────────────────────────────────────────
+             MENU BUTTONS
+             ───────────────────────────────────────────────────────────────── -->
+
+        <!-- Resume Button -->
+        <Button
+            android:id="@+id/btn_resume"
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/btn_height_lg"
+            android:layout_marginTop="@dimen/spacing_xl"
+            android:text="@string/btn_resume"
+            android:textColor="@color/btn_primary_text"
+            android:textSize="@dimen/text_lg"
+            android:textStyle="bold"
+            android:fontFamily="monospace"
+            android:letterSpacing="0.05"
+            android:background="@drawable/btn_primary"
+            android:drawableStart="@drawable/ic_play"
+            android:drawablePadding="@dimen/spacing_sm"
+            android:elevation="@dimen/elevation_high"
+            android:stateListAnimator="@null"
+            app:layout_constraintTop_toBottomOf="@id/pause_divider"/>
+
+        <!-- Settings Button -->
+        <Button
+            android:id="@+id/btn_settings"
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/btn_height_md"
+            android:layout_marginTop="@dimen/spacing_md"
+            android:text="@string/btn_settings"
+            android:textColor="@color/btn_secondary_text"
+            android:textSize="@dimen/text_md"
+            android:fontFamily="monospace"
+            android:background="@drawable/btn_secondary"
+            android:drawableStart="@drawable/ic_settings"
+            android:drawablePadding="@dimen/spacing_sm"
+            android:stateListAnimator="@null"
+            app:layout_constraintTop_toBottomOf="@id/btn_resume"/>
+
+        <!-- Exit Button -->
+        <Button
+            android:id="@+id/btn_exit"
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/btn_height_md"
+            android:layout_marginTop="@dimen/spacing_md"
+            android:text="@string/btn_exit"
+            android:textColor="@color/btn_danger_text"
+            android:textSize="@dimen/text_md"
+            android:fontFamily="monospace"
+            android:background="@drawable/btn_danger"
+            android:drawableStart="@drawable/ic_exit"
+            android:drawablePadding="@dimen/spacing_sm"
+            android:stateListAnimator="@null"
+            app:layout_constraintTop_toBottomOf="@id/btn_settings"/>
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+</FrameLayout>

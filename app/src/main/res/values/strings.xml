@@ -1,0 +1,241 @@
+<resources>
+    <!-- ═══════════════════════════════════════════════════════════════════
+         WAR OF JAVA - STRING RESOURCES 🎮
+         All user-facing text - Learn with Fun Edition!
+         ═══════════════════════════════════════════════════════════════════ -->
+
+    <!-- App Identity -->
+    <string name="app_name">War of Java</string>
+    <string name="app_tagline">⚔️ Master the Code. Conquer the System. 🏆</string>
+
+    <!-- ─────────────────────────────────────────────────────────────────
+         START SCREEN
+         ───────────────────────────────────────────────────────────────── -->
+    <string name="start_title">WAR OF JAVA</string>
+    <string name="start_subtitle">✨ NEURAL LINK READY ✨</string>
+    <string name="start_version">v2.0.26 • Learn with Fun Edition 🎉</string>
+    <string name="btn_initialize">🚀 START ADVENTURE</string>
+    <string name="btn_initialize_loading">🔄 CONNECTING…</string>
+    <string name="start_tap_hint">TAP TO BEGIN</string>
+
+    <!-- ─────────────────────────────────────────────────────────────────
+         HUD ELEMENTS
+         ───────────────────────────────────────────────────────────────── -->
+    <string name="hud_rank_label">RANK</string>
+    <string name="hud_xp_label">XP</string>
+    <string name="hud_sector_label">SECTOR</string>
+    <string name="hud_log_title">📟 SYSTEM_LOG</string>
+    <string name="hud_log_subtitle">:: MONITORING</string>
+    <string name="hud_log_waiting">Awaiting input…</string>
+    
+    <!-- Formatted Strings - Fixed Positional Args -->
+    <string name="hud_xp_format">%1$d XP</string>
+    <string name="hud_rank_format">%1$s %2$s</string>
+    <string name="hud_level_format">LVL %1$d</string>
+    <string name="xp_gain_format">+%1$d XP ⭐</string>
+    <string name="log_format">> %1$s\n%2$s</string>
+    <string name="toast_level_up">🎉 LEVEL UP! %1$s %2$s</string>
+    <string name="toast_sector_unlocked">🔓 NEW SECTOR UNLOCKED!</string>
+    <string name="puzzle_header_format">🎯 CODE CHALLENGE // %1$s</string>
+    <string name="xp_preview_format">🏆 +%1$d XP</string>
+    <string name="selected_answer_format">📝 %1$s</string>
+    <string name="toast_select_answer">🎮 SELECT YOUR ANSWER FIRST!</string>
+    <string name="feedback_title_wrong">🤔 Not Quite! Keep Learning!</string>
+    <string name="feedback_title_correct">🎉 AWESOME! You Got It!</string>
+    <string name="learning_fact_format">💡 %1$s</string>
+
+    <!-- ─────────────────────────────────────────────────────────────────
+         RANK NAMES - With Emojis!
+         ───────────────────────────────────────────────────────────────── -->
+    <string name="rank_0">🌱 SCRIPT KIDDIE</string>
+    <string name="rank_1">🔧 DEBUGGER</string>
+    <string name="rank_2">💻 HACKER</string>
+    <string name="rank_3">⚔️ JAVA WARRIOR</string>
+    <string name="rank_4">🏛️ ARCHITECT</string>
+    <string name="rank_5">🤖 AI GOD</string>
+
+    <!-- ─────────────────────────────────────────────────────────────────
+         SECTOR NAMES
+         ───────────────────────────────────────────────────────────────── -->
+    <string name="sector_1_name">🏚️ THE RAM SLUMS</string>
+    <string name="sector_1_topic">Variables &amp; Data Types</string>
+    <string name="sector_2_name">🚪 THE LOGIC GATES</string>
+    <string name="sector_2_topic">Control Flow</string>
+    <string name="sector_3_name">🛣️ THE LOOP HIGHWAY</string>
+    <string name="sector_3_topic">Iterations</string>
+
+    <!-- ─────────────────────────────────────────────────────────────────
+         PUZZLE OVERLAY
+         ───────────────────────────────────────────────────────────────── -->
+    <string name="puzzle_header">🎯 CODE CHALLENGE</string>
+    <string name="puzzle_subtitle">💡 Think carefully and learn!</string>
+    <string name="puzzle_code_label">💻 CODE TO FIX</string>
+    <string name="puzzle_selected_label">✏️ YOUR ANSWER:</string>
+    <string name="puzzle_none_selected">Tap an option below 👇</string>
+    <string name="btn_compile">🚀 SUBMIT ANSWER</string>
+    <string name="btn_compile_running">⏳ CHECKING…</string>
+    <string name="btn_skip">⏭️ SKIP</string>
+
+    <!-- Processing States -->
+    <string name="processing_compiling">✨ CORRECT! ✨</string>
+    <string name="processing_patching">🧠 You\'re getting smarter!</string>
+    <string name="processing_linking">Linking modules…</string>
+    <string name="processing_success">🎉 Patch successful!</string>
+
+    <!-- Feedback Messages -->
+    <string name="feedback_correct">✅ ACCESS GRANTED</string>
+    <string name="feedback_wrong">❌ COMPILATION ERROR</string>
+    <string name="feedback_no_selection">👆 Select an option first!</string>
+
+    <!-- ─────────────────────────────────────────────────────────────────
+         PAUSE MENU
+         ───────────────────────────────────────────────────────────────── -->
+    <string name="pause_title">⏸️ SYSTEM PAUSED</string>
+    <string name="pause_subtitle">Process Suspended</string>
+    <string name="btn_resume">▶️ RESUME</string>
+    <string name="btn_settings">⚙️ SETTINGS</string>
+    <string name="btn_exit">🚪 EXIT</string>
+    <string name="exit_confirm_title">Terminate Session?</string>
+    <string name="exit_confirm_message">Progress is saved automatically. 💾</string>
+    <string name="btn_confirm">✓ CONFIRM</string>
+    <string name="btn_cancel">✕ CANCEL</string>
+
+    <!-- ─────────────────────────────────────────────────────────────────
+         SYSTEM LOG MESSAGES - More Fun!
+         ───────────────────────────────────────────────────────────────── -->
+    <string name="log_boot_bios">🚀 BIOS Check… OK</string>
+    <string name="log_boot_sector">🗺️ Sector %1$d loaded.</string>
+    <string name="log_boot_welcome">👋 Welcome back, %1$s!</string>
+    <string name="log_breach_detected">🔐 Security breach detected!</string>
+    <string name="log_patch_applied">⭐ Patch applied. XP +%1$d</string>
+    <string name="log_compile_failed">❌ Oops! Try again.</string>
+    <string name="log_rank_up">🎉 LEVEL UP: %1$s</string>
+    <string name="log_sector_unlock">🔓 SECTOR %1$d UNLOCKED!</string>
+    <string name="log_initialized">✅ System initialized.</string>
+
+    <!-- ─────────────────────────────────────────────────────────────────
+         DIFFICULTY LABELS
+         ───────────────────────────────────────────────────────────────── -->
+    <string name="difficulty_junior">⭐ JUNIOR</string>
+    <string name="difficulty_debugger">⭐⭐ DEBUGGER</string>
+    <string name="difficulty_hacker">⭐⭐⭐ HACKER</string>
+    <string name="difficulty_warrior">⭐⭐⭐⭐ WARRIOR</string>
+    <string name="difficulty_architect">⭐⭐⭐⭐⭐ ARCHITECT</string>
+
+    <!-- ─────────────────────────────────────────────────────────────────
+         HACK BUTTON
+         ───────────────────────────────────────────────────────────────── -->
+    <string name="btn_hack">⚡ HACK</string>
+    <string name="btn_hack_available">🎯 BREACH DETECTED</string>
+
+    <!-- ─────────────────────────────────────────────────────────────────
+         ENCOURAGING MESSAGES - Learn with Fun! 🎉
+         ───────────────────────────────────────────────────────────────── -->
+    <string-array name="encouragement_correct">
+        <item>🔥 You\'re on fire!</item>
+        <item>💪 Excellent work!</item>
+        <item>🧠 Big brain energy!</item>
+        <item>⭐ Superstar coder!</item>
+        <item>🚀 Unstoppable!</item>
+        <item>🎯 Bullseye!</item>
+        <item>💎 Brilliant!</item>
+        <item>🏆 Champion move!</item>
+        <item>✨ Magical!</item>
+        <item>🌟 You\'re shining!</item>
+    </string-array>
+    
+    <string-array name="encouragement_wrong">
+        <item>💪 Don\'t give up! Try again!</item>
+        <item>🧠 Every mistake teaches something new!</item>
+        <item>📚 Learning is a journey, not a race!</item>
+        <item>🌱 Growth happens through challenges!</item>
+        <item>🔄 One more try - you got this!</item>
+        <item>💡 Think about it differently!</item>
+        <item>🎯 Almost there, keep going!</item>
+        <item>⭐ Stars are born from failures!</item>
+    </string-array>
+    
+    <string-array name="motivational_quotes">
+        <item>💡 "Code is poetry in motion!"</item>
+        <item>🧠 "Every expert was once a beginner."</item>
+        <item>🚀 "The best way to learn is by doing!"</item>
+        <item>⭐ "Bugs are just features in disguise!"</item>
+        <item>🔥 "Keep coding, keep growing!"</item>
+        <item>💎 "Java: Write once, run everywhere!"</item>
+        <item>🏆 "Champions practice every day!"</item>
+        <item>🌟 "Your code tells your story!"</item>
+        <item>💪 "Debug your way to greatness!"</item>
+        <item>🎯 "Focus, code, conquer!"</item>
+    </string-array>
+    
+    <string-array name="fun_facts">
+        <item>📚 Java was originally called "Oak"!</item>
+        <item>📚 The \'int\' type can hold values up to 2.1 billion!</item>
+        <item>📚 Java runs on 3 billion devices worldwide!</item>
+        <item>📚 The \'long\' type can store 9.2 quintillion!</item>
+        <item>📚 \'boolean\' was named after mathematician George Boole!</item>
+        <item>📚 Java was created in just 18 months!</item>
+        <item>📚 The first Java program was written in 1995!</item>
+        <item>📚 \'null\' means "nothing" in Java!</item>
+        <item>📚 Java arrays start counting from 0!</item>
+        <item>📚 A \'byte\' can only hold -128 to 127!</item>
+    </string-array>
+    
+    <!-- ─────────────────────────────────────────────────────────────────
+         STREAK MESSAGES
+         ───────────────────────────────────────────────────────────────── -->
+    <string name="streak_start">🔥 Streak started!</string>
+    <string name="streak_continue">🔥 %1$d in a row! Keep going!</string>
+    <string name="streak_lost">💔 Streak lost! Start a new one!</string>
+    <string name="streak_record">🏆 NEW RECORD: %1$d streak!</string>
+    
+    <!-- ─────────────────────────────────────────────────────────────────
+         ACHIEVEMENT MESSAGES
+         ───────────────────────────────────────────────────────────────── -->
+    <string name="achievement_first_solve">🎉 First Blood</string>
+    <string name="achievement_first_solve_desc">Solved your first puzzle!</string>
+    <string name="achievement_streak_3">🔥 On Fire</string>
+    <string name="achievement_streak_3_desc">3 correct answers in a row!</string>
+    <string name="achievement_streak_5">⚡ Unstoppable</string>
+    <string name="achievement_streak_5_desc">5 correct answers in a row!</string>
+    <string name="achievement_streak_10">💎 Legend</string>
+    <string name="achievement_streak_10_desc">10 correct answers in a row!</string>
+    <string name="achievement_level_up">⬆️ Level Up!</string>
+    <string name="achievement_level_up_desc">Reached a new rank!</string>
+
+    <!-- ─────────────────────────────────────────────────────────────────
+         ACCESSIBILITY
+         ───────────────────────────────────────────────────────────────── -->
+    <string name="a11y_pause_button">Pause game</string>
+    <string name="a11y_joystick">Movement joystick</string>
+    <string name="a11y_hack_button">Start hacking puzzle</string>
+    <string name="a11y_option_button">Answer option: %1$s</string>
+    <string name="a11y_xp_progress">Experience progress: %1$d XP</string>
+    <string name="a11y_rank_badge">Current rank: %1$s</string>
+
+    <!-- ─────────────────────────────────────────────────────────────────
+         ERROR MESSAGES
+         ───────────────────────────────────────────────────────────────── -->
+    <string name="error_generic">😅 Oops! Something went wrong. Try again!</string>
+    <string name="error_no_questions">📭 No questions available for this sector.</string>
+    
+    <!-- ─────────────────────────────────────────────────────────────────
+         HELPER MASCOT MESSAGES
+         ───────────────────────────────────────────────────────────────── -->
+    <string-array name="helper_tips">
+        <item>🤖 Tip: \'int\' is perfect for counting things!</item>
+        <item>🤖 Remember: Variables store data for later!</item>
+        <item>🤖 \'boolean\' can only be true or false!</item>
+        <item>🤖 Use \'double\' for decimal numbers!</item>
+        <item>🤖 \'String\' holds text like "Hello World"!</item>
+        <item>🤖 Think about what type of data you need!</item>
+        <item>🤖 Read the code carefully before answering!</item>
+        <item>🤖 Take your time - there\'s no rush!</item>
+    </string-array>
+    
+    <!-- ─────────────────────────────────────────────────────────────────
+         ROBO THEME MESSAGES
+         ───────────────────────────────────────────────────────────────── -->
+    <string name="robo_attack_alert">⚠️ ATTACK OCCURRENT! ⚠️</string>
+    <string name="robo_solve_command">SOLVE TO DEFEND SYSTEM</string>
+</resources>

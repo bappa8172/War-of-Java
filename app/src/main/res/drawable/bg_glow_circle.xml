@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Glow Circle Background for icons -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android"
+    android:shape="oval">
+    <gradient
+        android:angle="135"
+        android:startColor="#4000F5FF"
+        android:centerColor="#2000F5FF"
+        android:endColor="#1000F5FF"
+        android:type="radial"
+        android:gradientRadius="50"/>
+</shape>

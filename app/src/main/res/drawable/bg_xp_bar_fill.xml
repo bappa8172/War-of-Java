@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- XP Progress Bar Fill - Animated gradient -->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item>
+        <shape android:shape="rectangle">
+            <corners android:radius="@dimen/xp_bar_radius"/>
+            <gradient
+                android:angle="0"
+                android:startColor="@color/neon_green_dim"
+                android:centerColor="@color/neon_green"
+                android:endColor="@color/cyber_cyan"
+                android:type="linear"/>
+        </shape>
+    </item>
+    <!-- Shine effect -->
+    <item android:top="0dp" android:bottom="3dp" android:left="2dp" android:right="2dp">
+        <shape android:shape="rectangle">
+            <corners android:radius="2dp"/>
+            <gradient
+                android:angle="270"
+                android:startColor="#40FFFFFF"
+                android:endColor="#00FFFFFF"
+                android:type="linear"/>
+        </shape>
+    </item>
+</layer-list>

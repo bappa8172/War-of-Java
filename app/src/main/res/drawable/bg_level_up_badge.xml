@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Level Up Badge - Epic Celebration -->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- Outer rainbow glow -->
+    <item android:bottom="-12dp" android:left="-12dp" android:right="-12dp" android:top="-12dp">
+        <shape android:shape="oval">
+            <gradient
+                android:angle="45"
+                android:startColor="#60FFD700"
+                android:centerColor="#4000FF88"
+                android:endColor="#60FF00FF"
+                android:type="sweep"/>
+        </shape>
+    </item>
+    
+    <!-- Secondary glow -->
+    <item android:bottom="-6dp" android:left="-6dp" android:right="-6dp" android:top="-6dp">
+        <shape android:shape="oval">
+            <solid android:color="#80FFD700"/>
+        </shape>
+    </item>
+    
+    <!-- Main circle -->
+    <item>
+        <shape android:shape="oval">
+            <gradient
+                android:angle="135"
+                android:startColor="#FFD700"
+                android:centerColor="#FFA500"
+                android:endColor="#FF8C00"
+                android:type="linear"/>
+            <stroke android:width="3dp" android:color="#FFFFFF"/>
+        </shape>
+    </item>
+    
+    <!-- Inner shine -->
+    <item android:bottom="10dp" android:left="10dp" android:right="10dp" android:top="10dp">
+        <shape android:shape="oval">
+            <gradient
+                android:angle="270"
+                android:startColor="#60FFFFFF"
+                android:endColor="#00FFFFFF"
+                android:type="linear"/>
+        </shape>
+    </item>
+</layer-list>

@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Streak Counter - Fire/Hot Badge -->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- Fire glow -->
+    <item android:bottom="-6dp" android:left="-6dp" android:right="-6dp" android:top="-6dp">
+        <shape android:shape="rectangle">
+            <corners android:radius="20dp"/>
+            <gradient
+                android:angle="90"
+                android:startColor="#40FF4500"
+                android:centerColor="#30FF6B35"
+                android:endColor="#20FFD700"
+                android:type="linear"/>
+        </shape>
+    </item>
+    
+    <!-- Main body -->
+    <item>
+        <shape android:shape="rectangle">
+            <corners android:radius="16dp"/>
+            <gradient
+                android:angle="90"
+                android:startColor="#301A0A"
+                android:centerColor="#251510"
+                android:endColor="#1A1015"
+                android:type="linear"/>
+        </shape>
+    </item>
+    
+    <!-- Border - fire gradient -->
+    <item>
+        <shape android:shape="rectangle">
+            <corners android:radius="16dp"/>
+            <stroke android:width="2dp" android:color="#FF6B35"/>
+        </shape>
+    </item>
+</layer-list>

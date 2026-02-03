@@ -1,0 +1,111 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Level Up Celebration Overlay -->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/level_up_overlay"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#99000000"
+    android:clickable="true"
+    android:focusable="true"
+    android:visibility="gone">
+
+    <!-- Center Content -->
+    <LinearLayout
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center"
+        android:orientation="vertical"
+        android:gravity="center"
+        android:padding="32dp">
+
+        <!-- Spinning Badge -->
+        <FrameLayout
+            android:id="@+id/level_up_badge_container"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="24dp">
+
+            <View
+                android:layout_width="140dp"
+                android:layout_height="140dp"
+                android:background="@drawable/bg_level_up_badge"/>
+
+            <TextView
+                android:id="@+id/level_up_icon"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center"
+                android:text="⬆️"
+                android:textSize="48sp"/>
+        </FrameLayout>
+
+        <!-- Title -->
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="🎉 LEVEL UP! 🎉"
+            android:textColor="#FFD700"
+            android:textSize="32sp"
+            android:textStyle="bold"
+            android:fontFamily="monospace"
+            android:letterSpacing="0.1"
+            android:shadowColor="#FFD700"
+            android:shadowRadius="20"/>
+
+        <!-- New Rank -->
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center"
+            android:layout_marginTop="16dp">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="New Rank: "
+                android:textColor="@color/text_secondary"
+                android:textSize="18sp"
+                android:fontFamily="monospace"/>
+
+            <TextView
+                android:id="@+id/level_up_rank"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                tools:text="DEBUGGER"
+                android:textColor="@color/cyber_cyan"
+                android:textSize="22sp"
+                android:textStyle="bold"
+                android:fontFamily="monospace"
+                android:shadowColor="@color/cyber_cyan_glow"
+                android:shadowRadius="15"/>
+        </LinearLayout>
+
+        <!-- Encouragement -->
+        <TextView
+            android:id="@+id/level_up_message"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="24dp"
+            android:text="You're making amazing progress! 🚀"
+            android:textColor="@color/text_secondary"
+            android:textSize="14sp"
+            android:fontFamily="monospace"
+            android:gravity="center"/>
+
+        <!-- Continue Button -->
+        <Button
+            android:id="@+id/btn_level_up_continue"
+            android:layout_width="200dp"
+            android:layout_height="56dp"
+            android:layout_marginTop="32dp"
+            android:text="AWESOME! 🔥"
+            android:textColor="@color/btn_primary_text"
+            android:textSize="16sp"
+            android:textStyle="bold"
+            android:fontFamily="monospace"
+            android:background="@drawable/btn_primary"/>
+    </LinearLayout>
+</FrameLayout>

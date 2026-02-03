@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Terminal/Code Icon -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+    <path
+        android:fillColor="@color/cyber_cyan"
+        android:pathData="M20,19V7H4v12h16m0,-14a2,2 0,0 1,2 2v12a2,2 0,0 1,-2 2H4a2,2 0,0 1,-2 -2V7c0,-1.11 0.89,-2 2,-2h16M7.5,12l3.5,3.5L9.59,17L5,12.5v-1L9.59,7L11,8.41L7.5,12M16.5,12L13,8.5L14.41,7L19,11.5v1L14.41,17L13,15.59L16.5,12z"/>
+</vector>

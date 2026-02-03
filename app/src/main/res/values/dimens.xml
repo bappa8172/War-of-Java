@@ -1,0 +1,136 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- ═══════════════════════════════════════════════════════════════════
+         WAR OF JAVA - DIMENSION SYSTEM
+         Consistent spacing and sizing across the app
+         ═══════════════════════════════════════════════════════════════════ -->
+
+    <!-- ─────────────────────────────────────────────────────────────────
+         SPACING SCALE (4dp base unit)
+         ───────────────────────────────────────────────────────────────── -->
+    <dimen name="spacing_none">0dp</dimen>
+    <dimen name="spacing_xxs">2dp</dimen>
+    <dimen name="spacing_xs">4dp</dimen>
+    <dimen name="spacing_sm">8dp</dimen>
+    <dimen name="spacing_md">12dp</dimen>
+    <dimen name="spacing_lg">16dp</dimen>
+    <dimen name="spacing_xl">24dp</dimen>
+    <dimen name="spacing_xxl">32dp</dimen>
+    <dimen name="spacing_xxxl">48dp</dimen>
+
+    <!-- ─────────────────────────────────────────────────────────────────
+         PADDING PRESETS
+         ───────────────────────────────────────────────────────────────── -->
+    <dimen name="padding_card">16dp</dimen>
+    <dimen name="padding_card_large">24dp</dimen>
+    <dimen name="padding_screen">20dp</dimen>
+    <dimen name="padding_button">16dp</dimen>
+    <dimen name="padding_input">14dp</dimen>
+
+    <!-- ─────────────────────────────────────────────────────────────────
+         CORNER RADII
+         ───────────────────────────────────────────────────────────────── -->
+    <dimen name="radius_none">0dp</dimen>
+    <dimen name="radius_xs">4dp</dimen>
+    <dimen name="radius_sm">8dp</dimen>
+    <dimen name="radius_md">12dp</dimen>
+    <dimen name="radius_lg">16dp</dimen>
+    <dimen name="radius_xl">24dp</dimen>
+    <dimen name="radius_round">999dp</dimen>
+
+    <!-- ─────────────────────────────────────────────────────────────────
+         BORDER WIDTHS
+         ───────────────────────────────────────────────────────────────── -->
+    <dimen name="border_thin">1dp</dimen>
+    <dimen name="border_normal">2dp</dimen>
+    <dimen name="border_thick">3dp</dimen>
+    <dimen name="border_heavy">4dp</dimen>
+
+    <!-- ─────────────────────────────────────────────────────────────────
+         ELEVATION / SHADOWS
+         ───────────────────────────────────────────────────────────────── -->
+    <dimen name="elevation_none">0dp</dimen>
+    <dimen name="elevation_low">2dp</dimen>
+    <dimen name="elevation_medium">4dp</dimen>
+    <dimen name="elevation_high">8dp</dimen>
+    <dimen name="elevation_card">12dp</dimen>
+    <dimen name="elevation_modal">24dp</dimen>
+
+    <!-- ─────────────────────────────────────────────────────────────────
+         BUTTON DIMENSIONS
+         ───────────────────────────────────────────────────────────────── -->
+    <dimen name="btn_height_sm">36dp</dimen>
+    <dimen name="btn_height_md">48dp</dimen>
+    <dimen name="btn_height_lg">56dp</dimen>
+    <dimen name="btn_height_xl">64dp</dimen>
+    <dimen name="btn_min_width">120dp</dimen>
+    <dimen name="btn_icon_size">24dp</dimen>
+
+    <!-- ─────────────────────────────────────────────────────────────────
+         ICON SIZES
+         ───────────────────────────────────────────────────────────────── -->
+    <dimen name="icon_xs">16dp</dimen>
+    <dimen name="icon_sm">20dp</dimen>
+    <dimen name="icon_md">24dp</dimen>
+    <dimen name="icon_lg">32dp</dimen>
+    <dimen name="icon_xl">48dp</dimen>
+    <dimen name="icon_xxl">64dp</dimen>
+
+    <!-- ─────────────────────────────────────────────────────────────────
+         HUD DIMENSIONS
+         ───────────────────────────────────────────────────────────────── -->
+    <dimen name="hud_bar_height">56dp</dimen>
+    <dimen name="hud_icon_size">28dp</dimen>
+    <dimen name="hud_badge_size">32dp</dimen>
+    <dimen name="hud_log_width">260dp</dimen>
+    <dimen name="hud_log_max_height">120dp</dimen>
+
+    <!-- ─────────────────────────────────────────────────────────────────
+         JOYSTICK DIMENSIONS
+         ───────────────────────────────────────────────────────────────── -->
+    <dimen name="joystick_area_size">180dp</dimen>
+    <dimen name="joystick_base_size">140dp</dimen>
+    <dimen name="joystick_thumb_size">56dp</dimen>
+    <dimen name="joystick_margin">24dp</dimen>
+
+    <!-- ─────────────────────────────────────────────────────────────────
+         PUZZLE OVERLAY DIMENSIONS
+         ───────────────────────────────────────────────────────────────── -->
+    <dimen name="puzzle_max_width">500dp</dimen>
+    <dimen name="puzzle_margin">24dp</dimen>
+    <dimen name="code_box_padding">16dp</dimen>
+    <dimen name="option_btn_height">52dp</dimen>
+    <dimen name="option_btn_margin">8dp</dimen>
+
+    <!-- ─────────────────────────────────────────────────────────────────
+         TEXT SIZES
+         ───────────────────────────────────────────────────────────────── -->
+    <dimen name="text_xs">10sp</dimen>
+    <dimen name="text_sm">12sp</dimen>
+    <dimen name="text_md">14sp</dimen>
+    <dimen name="text_lg">16sp</dimen>
+    <dimen name="text_xl">18sp</dimen>
+    <dimen name="text_xxl">20sp</dimen>
+    <dimen name="text_title">24sp</dimen>
+    <dimen name="text_hero">32sp</dimen>
+    <dimen name="text_display">40sp</dimen>
+
+    <!-- ─────────────────────────────────────────────────────────────────
+         XP BAR DIMENSIONS
+         ───────────────────────────────────────────────────────────────── -->
+    <dimen name="xp_bar_height">6dp</dimen>
+    <dimen name="xp_bar_width">100dp</dimen>
+    <dimen name="xp_bar_radius">3dp</dimen>
+
+    <!-- ─────────────────────────────────────────────────────────────────
+         CARD DIMENSIONS
+         ───────────────────────────────────────────────────────────────── -->
+    <dimen name="card_min_height">80dp</dimen>
+    <dimen name="card_max_width">400dp</dimen>
+
+    <!-- ─────────────────────────────────────────────────────────────────
+         START SCREEN
+         ───────────────────────────────────────────────────────────────── -->
+    <dimen name="logo_size">120dp</dimen>
+    <dimen name="start_btn_width">280dp</dimen>
+</resources>

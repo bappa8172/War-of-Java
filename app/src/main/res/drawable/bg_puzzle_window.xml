@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Modern Puzzle Window Background -->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- Outer glow -->
+    <item android:bottom="-4dp" android:left="-4dp" android:right="-4dp" android:top="-4dp">
+        <shape android:shape="rectangle">
+            <corners android:radius="20dp"/>
+            <solid android:color="#2000F5FF"/>
+        </shape>
+    </item>
+    
+    <!-- Shadow -->
+    <item android:bottom="-3dp" android:left="3dp" android:right="-3dp" android:top="3dp">
+        <shape android:shape="rectangle">
+            <corners android:radius="@dimen/radius_lg"/>
+            <solid android:color="#60000000"/>
+        </shape>
+    </item>
+    
+    <!-- Main body -->
+    <item>
+        <shape android:shape="rectangle">
+            <corners android:radius="@dimen/radius_lg"/>
+            <gradient
+                android:angle="160"
+                android:startColor="#1A1A25"
+                android:centerColor="@color/bg_surface"
+                android:endColor="@color/bg_dark"
+                android:type="linear"/>
+        </shape>
+    </item>
+    
+    <!-- Border with gradient -->
+    <item>
+        <shape android:shape="rectangle">
+            <corners android:radius="@dimen/radius_lg"/>
+            <stroke android:width="2dp" android:color="@color/cyber_cyan_dim"/>
+        </shape>
+    </item>
+    
+    <!-- Top highlight -->
+    <item android:left="2dp" android:right="2dp" android:top="2dp">
+        <shape android:shape="rectangle">
+            <corners android:topLeftRadius="14dp" android:topRightRadius="14dp"/>
+            <gradient
+                android:angle="270"
+                android:startColor="#20FFFFFF"
+                android:endColor="#00FFFFFF"
+                android:type="linear"/>
+            <size android:height="48dp"/>
+        </shape>
+    </item>
+</layer-list>

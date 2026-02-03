@@ -1,0 +1,563 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/puzzle_root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/bg_overlay_dark"
+    android:clickable="true"
+    android:focusable="true"
+    android:visibility="gone">
+
+    <!-- ═══════════════════════════════════════════════════════════════════
+         PUZZLE WINDOW - Fun Learning Card Design 🎮
+         ═══════════════════════════════════════════════════════════════════ -->
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center"
+        android:layout_margin="@dimen/puzzle_margin"
+        android:fillViewport="true"
+        android:scrollbars="none">
+
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:id="@+id/puzzle_window"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:maxWidth="@dimen/puzzle_max_width"
+            android:background="@drawable/bg_puzzle_window"
+            android:elevation="@dimen/elevation_modal"
+            android:animateLayoutChanges="true"
+            android:padding="@dimen/padding_card_large">
+
+            <!-- ─────────────────────────────────────────────────────────────────
+                 HEADER SECTION with Fun Elements
+                 ───────────────────────────────────────────────────────────────── -->
+            <!-- Challenge Icon with Glow -->
+            <FrameLayout
+                android:id="@+id/icon_container"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginEnd="@dimen/spacing_md"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent">
+
+                <View
+                    android:layout_width="48dp"
+                    android:layout_height="48dp"
+                    android:background="@drawable/bg_glow_circle"
+                    android:backgroundTint="@color/neon_red_glow"/>
+
+                <TextView
+                    android:id="@+id/puzzle_emoji"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="center"
+                    android:text="🔐"
+                    android:textSize="24sp"/>
+            </FrameLayout>
+
+            <!-- Title & Subtitle -->
+            <LinearLayout
+                android:id="@+id/header_text_container"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:layout_marginStart="@dimen/spacing_md"
+                app:layout_constraintStart_toEndOf="@id/icon_container"
+                app:layout_constraintEnd_toStartOf="@id/puzzle_difficulty"
+                app:layout_constraintTop_toTopOf="@id/icon_container"
+                app:layout_constraintBottom_toBottomOf="@id/icon_container">
+
+                <TextView
+                    android:id="@+id/puzzle_title"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    tools:text="🎯 CODE CHALLENGE"
+                    android:textColor="@color/cyber_cyan"
+                    android:textSize="@dimen/text_lg"
+                    android:textStyle="bold"
+                    android:fontFamily="monospace"
+                    android:letterSpacing="0.05"
+                    android:shadowColor="@color/cyber_cyan_glow"
+                    android:shadowRadius="8"/>
+
+                <TextView
+                    android:id="@+id/puzzle_subtitle"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="💡 Think carefully and learn!"
+                    android:textColor="@color/text_tertiary"
+                    android:textSize="@dimen/text_xs"
+                    android:fontFamily="monospace"/>
+            </LinearLayout>
+
+            <!-- Difficulty Badge with Emoji -->
+            <LinearLayout
+                android:id="@+id/puzzle_difficulty"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:gravity="center"
+                android:background="@drawable/bg_badge_difficulty"
+                android:paddingHorizontal="@dimen/spacing_sm"
+                android:paddingVertical="@dimen/spacing_xxs"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintTop_toTopOf="parent">
+                
+                <TextView
+                    android:id="@+id/difficulty_emoji"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="⭐"
+                    android:textSize="12sp"
+                    android:layout_marginEnd="4dp"/>
+                    
+                <TextView
+                    android:id="@+id/difficulty_text"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    tools:text="JUNIOR"
+                    android:textColor="@color/neon_yellow"
+                    android:textSize="@dimen/text_xs"
+                    android:textStyle="bold"
+                    android:fontFamily="monospace"/>
+            </LinearLayout>
+            
+            <!-- Points Preview -->
+            <TextView
+                android:id="@+id/points_preview"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:text="🏆 +50 XP"
+                android:textColor="#FFD700"
+                android:textSize="11sp"
+                android:fontFamily="monospace"
+                android:textStyle="bold"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/puzzle_difficulty"/>
+
+            <!-- Divider with style -->
+            <View
+                android:id="@+id/header_divider"
+                android:layout_width="match_parent"
+                android:layout_height="2dp"
+                android:background="@drawable/bg_combo_fill"
+                android:alpha="0.3"
+                android:layout_marginTop="@dimen/spacing_lg"
+                app:layout_constraintTop_toBottomOf="@id/icon_container"/>
+
+            <!-- ─────────────────────────────────────────────────────────────────
+                 CONTENT CONTAINER - Question View with Learning Focus
+                 ───────────────────────────────────────────────────────────────── -->
+            <androidx.constraintlayout.widget.ConstraintLayout
+                android:id="@+id/question_view"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/spacing_lg"
+                android:visibility="visible"
+                app:layout_constraintTop_toBottomOf="@id/header_divider">
+
+                <!-- Question Text with Learning Icon -->
+                <LinearLayout
+                    android:id="@+id/question_container"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:gravity="top"
+                    app:layout_constraintTop_toTopOf="parent">
+                    
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="🤔"
+                        android:textSize="20sp"
+                        android:layout_marginEnd="8dp"
+                        android:layout_marginTop="2dp"/>
+                    
+                    <TextView
+                        android:id="@+id/puzzle_description"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        tools:text="What data type should you use to prevent overflow when storing large numbers?"
+                        android:textColor="@color/text_primary"
+                        android:textSize="@dimen/text_md"
+                        android:fontFamily="monospace"
+                        android:lineSpacingExtra="4dp"/>
+                </LinearLayout>
+
+                <!-- Code Snippet Box - Enhanced -->
+                <LinearLayout
+                    android:id="@+id/code_box"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:background="@drawable/bg_code_box"
+                    android:padding="@dimen/code_box_padding"
+                    android:orientation="vertical"
+                    android:layout_marginTop="@dimen/spacing_lg"
+                    app:layout_constraintTop_toBottomOf="@id/question_container">
+
+                    <!-- Code Header -->
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal"
+                        android:gravity="center_vertical"
+                        android:layout_marginBottom="@dimen/spacing_sm">
+                        
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="💻"
+                            android:textSize="14sp"
+                            android:layout_marginEnd="@dimen/spacing_xs"/>
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="// CODE TO FIX"
+                            android:textColor="@color/code_comment"
+                            android:textSize="@dimen/text_xs"
+                            android:fontFamily="monospace"/>
+                            
+                        <View
+                            android:layout_width="0dp"
+                            android:layout_height="1dp"
+                            android:layout_weight="1"/>
+                            
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Java"
+                            android:textColor="@color/neon_orange"
+                            android:textSize="10sp"
+                            android:fontFamily="monospace"
+                            android:background="@drawable/bg_badge_difficulty"
+                            android:paddingHorizontal="6dp"
+                            android:paddingVertical="2dp"/>
+                    </LinearLayout>
+
+                    <!-- Code Content -->
+                    <TextView
+                        android:id="@+id/code_snippet"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        tools:text="int flux = 9000;\n___ capacity = flux * 1000;"
+                        android:textColor="@color/text_code"
+                        android:textSize="@dimen/text_md"
+                        android:fontFamily="monospace"
+                        android:lineSpacingExtra="4dp"/>
+
+                </LinearLayout>
+
+                <!-- Selected Answer Display - Enhanced -->
+                <LinearLayout
+                    android:id="@+id/answer_preview_container"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:layout_marginTop="@dimen/spacing_md"
+                    android:gravity="center_vertical"
+                    android:background="@drawable/bg_terminal_input"
+                    android:padding="@dimen/spacing_sm"
+                    app:layout_constraintTop_toBottomOf="@id/code_box">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="✏️"
+                        android:textSize="16sp"
+                        android:layout_marginEnd="8dp"/>
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="YOUR ANSWER:"
+                        android:textColor="@color/neon_green"
+                        android:textSize="@dimen/text_xs"
+                        android:fontFamily="monospace"
+                        android:layout_marginEnd="@dimen/spacing_sm"/>
+
+                    <TextView
+                        android:id="@+id/selected_answer"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        tools:text="long"
+                        android:hint="Tap an option below 👇"
+                        android:textColorHint="@color/text_tertiary"
+                        android:textColor="@color/cyber_cyan_bright"
+                        android:textSize="@dimen/text_lg"
+                        android:textStyle="bold"
+                        android:fontFamily="monospace"
+                        android:background="@null"/>
+                </LinearLayout>
+
+                <!-- Options Grid - Fun Buttons -->
+                <GridLayout
+                    android:id="@+id/options_grid"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:columnCount="2"
+                    android:alignmentMode="alignMargins"
+                    android:layout_marginTop="@dimen/spacing_lg"
+                    app:layout_constraintTop_toBottomOf="@id/answer_preview_container">
+                    <!-- Buttons injected programmatically -->
+                </GridLayout>
+                
+                <!-- Hint Section -->
+                <LinearLayout
+                    android:id="@+id/hint_container"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:layout_marginTop="@dimen/spacing_md"
+                    android:background="@drawable/bg_hint_card"
+                    android:padding="12dp"
+                    android:gravity="center_vertical"
+                    android:visibility="gone"
+                    app:layout_constraintTop_toBottomOf="@id/options_grid">
+                    
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="💡"
+                        android:textSize="18sp"
+                        android:layout_marginEnd="8dp"/>
+                        
+                    <TextView
+                        android:id="@+id/hint_text"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        tools:text="Hint: Think about the maximum value..."
+                        android:textColor="#FFE600"
+                        android:textSize="12sp"
+                        android:fontFamily="monospace"/>
+                </LinearLayout>
+
+                <!-- Execute Button - More Game-like -->
+                <Button
+                    android:id="@+id/btn_compile"
+                    android:layout_width="match_parent"
+                    android:layout_height="@dimen/btn_height_lg"
+                    android:layout_marginTop="@dimen/spacing_xl"
+                    android:text="🚀 SUBMIT ANSWER"
+                    android:textSize="@dimen/text_lg"
+                    android:background="@drawable/btn_success"
+                    android:textColor="@color/btn_success_text"
+                    android:textStyle="bold"
+                    android:fontFamily="monospace"
+                    android:letterSpacing="0.1"
+                    android:elevation="@dimen/elevation_medium"
+                    android:stateListAnimator="@null"
+                    app:layout_constraintTop_toBottomOf="@id/hint_container"/>
+
+                <!-- Feedback Area - Enhanced -->
+                <LinearLayout
+                    android:id="@+id/feedback_container"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:layout_marginTop="@dimen/spacing_md"
+                    android:padding="@dimen/spacing_md"
+                    android:background="@drawable/bg_wrong_answer"
+                    android:visibility="gone"
+                    app:layout_constraintTop_toBottomOf="@id/btn_compile">
+                    
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal"
+                        android:gravity="center_vertical">
+
+                        <TextView
+                            android:id="@+id/feedback_emoji"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="❌"
+                            android:textSize="20sp"
+                            android:layout_marginEnd="@dimen/spacing_sm"/>
+
+                        <TextView
+                            android:id="@+id/feedback_title"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Oops! Not quite right..."
+                            android:textColor="@color/neon_red_bright"
+                            android:textSize="14sp"
+                            android:textStyle="bold"
+                            android:fontFamily="monospace"/>
+                    </LinearLayout>
+                    
+                    <TextView
+                        android:id="@+id/feedback_text"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="8dp"
+                        tools:text="📚 Remember: int can only hold values up to 2.1 billion!"
+                        android:textColor="@color/text_secondary"
+                        android:textSize="@dimen/text_sm"
+                        android:fontFamily="monospace"
+                        android:lineSpacingExtra="2dp"/>
+                        
+                    <TextView
+                        android:id="@+id/feedback_encouragement"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="8dp"
+                        android:text="💪 Don't give up! Try again!"
+                        android:textColor="@color/cyber_cyan"
+                        android:textSize="12sp"
+                        android:fontFamily="monospace"/>
+                </LinearLayout>
+
+            </androidx.constraintlayout.widget.ConstraintLayout>
+
+            <!-- ─────────────────────────────────────────────────────────────────
+                 CONTENT CONTAINER - Processing View (Success Animation)
+                 ───────────────────────────────────────────────────────────────── -->
+            <LinearLayout
+                android:id="@+id/processing_view"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:gravity="center"
+                android:padding="@dimen/spacing_xxl"
+                android:visibility="gone"
+                app:layout_constraintTop_toBottomOf="@id/header_divider">
+
+                <!-- Success Badge with Celebration -->
+                <FrameLayout
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="@dimen/spacing_lg">
+
+                    <View
+                        android:layout_width="100dp"
+                        android:layout_height="100dp"
+                        android:background="@drawable/bg_correct_answer"/>
+
+                    <TextView
+                        android:id="@+id/success_emoji"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_gravity="center"
+                        android:text="🎉"
+                        android:textSize="48sp"/>
+                </FrameLayout>
+
+                <TextView
+                    android:id="@+id/processing_title"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="✨ CORRECT! ✨"
+                    android:textColor="@color/neon_green"
+                    android:textSize="@dimen/text_xxl"
+                    android:textStyle="bold"
+                    android:fontFamily="monospace"
+                    android:letterSpacing="0.05"
+                    android:shadowColor="@color/neon_green_glow"
+                    android:shadowRadius="15"/>
+
+                <TextView
+                    android:id="@+id/processing_status"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/spacing_sm"
+                    android:text="🧠 You're getting smarter!"
+                    android:textColor="@color/text_secondary"
+                    android:textSize="@dimen/text_md"
+                    android:fontFamily="monospace"/>
+                    
+                <!-- XP Earned Display -->
+                <LinearLayout
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/spacing_lg"
+                    android:background="@drawable/bg_xp_gain_popup"
+                    android:paddingHorizontal="24dp"
+                    android:paddingVertical="12dp"
+                    android:gravity="center"
+                    android:orientation="horizontal">
+                    
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="⭐"
+                        android:textSize="24sp"
+                        android:layout_marginEnd="8dp"/>
+                    
+                    <TextView
+                        android:id="@+id/xp_earned_text"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="+50 XP"
+                        android:textColor="#FFD700"
+                        android:textSize="24sp"
+                        android:textStyle="bold"
+                        android:fontFamily="monospace"/>
+                </LinearLayout>
+                
+                <!-- Learning Fact -->
+                <LinearLayout
+                    android:id="@+id/learning_fact_container"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/spacing_xl"
+                    android:background="@drawable/bg_hint_card"
+                    android:padding="16dp"
+                    android:orientation="vertical"
+                    android:gravity="center">
+                    
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="📚 DID YOU KNOW?"
+                        android:textColor="#FFE600"
+                        android:textSize="12sp"
+                        android:textStyle="bold"
+                        android:fontFamily="monospace"/>
+                        
+                    <TextView
+                        android:id="@+id/learning_fact"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="8dp"
+                        android:text="The 'long' data type in Java can store values up to 9.2 quintillion!"
+                        android:textColor="@color/text_secondary"
+                        android:textSize="13sp"
+                        android:fontFamily="monospace"
+                        android:gravity="center"
+                        android:lineSpacingExtra="2dp"/>
+                </LinearLayout>
+
+                <!-- Progress Animation -->
+                <LinearLayout
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/spacing_xl"
+                    android:orientation="horizontal"
+                    android:gravity="center">
+
+                    <ProgressBar
+                        android:layout_width="24dp"
+                        android:layout_height="24dp"
+                        android:indeterminateTint="@color/cyber_cyan"
+                        android:layout_marginEnd="12dp"/>
+                        
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Saving progress..."
+                        android:textColor="@color/text_tertiary"
+                        android:textSize="12sp"
+                        android:fontFamily="monospace"/>
+                </LinearLayout>
+            </LinearLayout>
+
+        </androidx.constraintlayout.widget.ConstraintLayout>
+    </ScrollView>
+</FrameLayout>

@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Hint Card - Educational Tips -->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- Yellow info glow -->
+    <item android:bottom="-4dp" android:left="-4dp" android:right="-4dp" android:top="-4dp">
+        <shape android:shape="rectangle">
+            <corners android:radius="16dp"/>
+            <solid android:color="#30FFE600"/>
+        </shape>
+    </item>
+    
+    <!-- Main body -->
+    <item>
+        <shape android:shape="rectangle">
+            <corners android:radius="12dp"/>
+            <gradient
+                android:angle="160"
+                android:startColor="#1A1810"
+                android:centerColor="#15140E"
+                android:endColor="#12120C"
+                android:type="linear"/>
+        </shape>
+    </item>
+    
+    <!-- Yellow border -->
+    <item>
+        <shape android:shape="rectangle">
+            <corners android:radius="12dp"/>
+            <stroke android:width="2dp" android:color="#FFE600"/>
+        </shape>
+    </item>
+</layer-list>

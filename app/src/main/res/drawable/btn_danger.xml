@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Danger/Exit Button - Neon Red -->
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- Pressed State -->
+    <item android:state_pressed="true">
+        <layer-list>
+            <item android:bottom="-4dp" android:left="-4dp" android:right="-4dp" android:top="-4dp">
+                <shape android:shape="rectangle">
+                    <corners android:radius="@dimen/radius_md"/>
+                    <solid android:color="@color/neon_red_glow"/>
+                </shape>
+            </item>
+            <item>
+                <shape android:shape="rectangle">
+                    <corners android:radius="@dimen/radius_sm"/>
+                    <solid android:color="@color/btn_danger_pressed"/>
+                </shape>
+            </item>
+        </layer-list>
+    </item>
+    
+    <!-- Disabled State -->
+    <item android:state_enabled="false">
+        <shape android:shape="rectangle">
+            <corners android:radius="@dimen/radius_sm"/>
+            <solid android:color="@color/btn_disabled_bg"/>
+            <stroke android:width="@dimen/border_thin" android:color="@color/text_disabled"/>
+        </shape>
+    </item>
+    
+    <!-- Default State -->
+    <item>
+        <layer-list>
+            <item android:bottom="-2dp" android:left="-2dp" android:right="-2dp" android:top="-2dp">
+                <shape android:shape="rectangle">
+                    <corners android:radius="@dimen/radius_md"/>
+                    <solid android:color="@color/neon_red_glow"/>
+                </shape>
+            </item>
+            <item>
+                <shape android:shape="rectangle">
+                    <corners android:radius="@dimen/radius_sm"/>
+                    <gradient
+                        android:angle="90"
+                        android:startColor="@color/neon_red_dim"
+                        android:endColor="@color/neon_red"
+                        android:type="linear"/>
+                </shape>
+            </item>
+            <item android:left="4dp" android:right="4dp" android:top="2dp">
+                <shape android:shape="rectangle">
+                    <corners android:topLeftRadius="@dimen/radius_xs" android:topRightRadius="@dimen/radius_xs"/>
+                    <gradient
+                        android:angle="270"
+                        android:startColor="#40FFFFFF"
+                        android:endColor="#00FFFFFF"
+                        android:type="linear"/>
+                    <size android:height="14dp"/>
+                </shape>
+            </item>
+        </layer-list>
+    </item>
+</selector>

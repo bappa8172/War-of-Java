@@ -1,0 +1,621 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/bg_scanlines"
+    android:splitMotionEvents="false">
+
+    <!-- ═══════════════════════════════════════════════════════════════════
+         TOP HUD BAR - AURA SENTINEL THEME 🤖
+         ═══════════════════════════════════════════════════════════════════ -->
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/hud_top_bar"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@drawable/bg_hud_bar"
+        android:elevation="@dimen/elevation_medium"
+        android:paddingHorizontal="@dimen/spacing_lg"
+        android:paddingVertical="@dimen/spacing_sm"
+        app:layout_constraintTop_toTopOf="parent">
+
+        <!-- Rank Badge Section with Level -->
+        <LinearLayout
+            android:id="@+id/rank_container"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:background="@drawable/bg_badge_rank"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:paddingHorizontal="@dimen/spacing_md"
+            android:paddingVertical="@dimen/spacing_xs"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintBottom_toBottomOf="parent">
+
+            <ImageView
+                android:id="@+id/hud_rank_icon"
+                android:layout_width="@dimen/icon_sm"
+                android:layout_height="@dimen/icon_sm"
+                android:layout_marginEnd="@dimen/spacing_xs"
+                android:src="@drawable/ic_shield"
+                app:tint="@color/aura_cyan"/>
+
+            <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:orientation="vertical">
+                
+                <TextView
+                    android:id="@+id/hud_rank"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:fontFamily="monospace"
+                    android:letterSpacing="0.05"
+                    tools:text="GUARDIAN"
+                    android:textColor="@color/aura_cyan"
+                    android:textSize="@dimen/text_sm"
+                    android:textStyle="bold"
+                    android:shadowColor="@color/aura_cyan_glow"
+                    android:shadowRadius="6"/>
+                    
+                <TextView
+                    android:id="@+id/hud_level"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:fontFamily="monospace"
+                    tools:text="LVL 1"
+                    android:textColor="@color/text_tertiary"
+                    android:textSize="@dimen/text_xs"/>
+            </LinearLayout>
+        </LinearLayout>
+
+        <!-- Pause Button (Fixed at End) -->
+        <ImageButton
+            android:id="@+id/btn_pause"
+            android:layout_width="@dimen/btn_height_sm"
+            android:layout_height="@dimen/btn_height_sm"
+            android:background="@drawable/btn_icon_circle"
+            android:contentDescription="@string/a11y_pause_button"
+            android:padding="@dimen/spacing_xs"
+            android:src="@drawable/ic_pause"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintBottom_toBottomOf="parent"/>
+
+        <!-- Center Stats Container (Flexible) -->
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center"
+            app:layout_constraintStart_toEndOf="@id/rank_container"
+            app:layout_constraintEnd_toStartOf="@id/btn_pause"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintBottom_toBottomOf="parent">
+
+            <!-- 🔥 STREAK COUNTER -->
+            <LinearLayout
+                android:id="@+id/streak_container"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:background="@drawable/bg_streak_counter"
+                android:gravity="center"
+                android:orientation="horizontal"
+                android:paddingHorizontal="12dp"
+                android:paddingVertical="6dp"
+                android:layout_marginEnd="@dimen/spacing_md"
+                android:visibility="gone">
+
+                <TextView
+                    android:id="@+id/streak_emoji"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="🔥"
+                    android:textSize="16sp"
+                    android:layout_marginEnd="4dp"/>
+
+                <TextView
+                    android:id="@+id/streak_count"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:fontFamily="monospace"
+                    tools:text="3"
+                    android:textColor="@color/fire_orange"
+                    android:textSize="16sp"
+                    android:textStyle="bold"/>
+            </LinearLayout>
+
+            <!-- XP Section -->
+            <LinearLayout
+                android:id="@+id/xp_container"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:layout_marginEnd="@dimen/spacing_md">
+
+                <TextView
+                    android:id="@+id/xp_emoji"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="⚡"
+                    android:textSize="18sp"
+                    android:layout_marginEnd="@dimen/spacing_xs"/>
+
+                <LinearLayout
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:gravity="center_horizontal">
+
+                    <TextView
+                        android:id="@+id/hud_xp"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:fontFamily="monospace"
+                        tools:text="94 MW"
+                        android:textColor="@color/env_golden"
+                        android:textSize="@dimen/text_sm"
+                        android:textStyle="bold"
+                        android:shadowColor="@color/gold_glow"
+                        android:shadowRadius="4"/>
+
+                    <!-- XP Progress Bar -->
+                    <FrameLayout
+                        android:layout_width="80dp"
+                        android:layout_height="@dimen/xp_bar_height"
+                        android:layout_marginTop="@dimen/spacing_xxs">
+
+                        <View
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent"
+                            android:background="@drawable/bg_xp_bar" />
+
+                        <View
+                            android:id="@+id/hud_xp_progress"
+                            android:layout_width="40dp"
+                            android:layout_height="match_parent"
+                            android:background="@drawable/bg_xp_bar_fill" />
+                    </FrameLayout>
+                </LinearLayout>
+            </LinearLayout>
+            
+            <!-- 📊 Puzzles Solved Counter -->
+            <LinearLayout
+                android:id="@+id/puzzles_solved_container"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:gravity="center"
+                android:orientation="horizontal"
+                android:background="@drawable/bg_badge_rank"
+                android:paddingHorizontal="10dp"
+                android:paddingVertical="6dp">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="🧩"
+                    android:textSize="14sp"
+                    android:layout_marginEnd="4dp"/>
+
+                <TextView
+                    android:id="@+id/puzzles_solved_count"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:fontFamily="monospace"
+                    tools:text="12"
+                    android:textColor="@color/aura_plasma"
+                    android:textSize="14sp"
+                    android:textStyle="bold"/>
+            </LinearLayout>
+        </LinearLayout>
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+    <!-- ═══════════════════════════════════════════════════════════════════
+         SYSTEM LOG - Anchored Left with Fun Messages 💬
+         ═══════════════════════════════════════════════════════════════════ -->
+    <LinearLayout
+        android:id="@+id/system_log_container"
+        android:layout_width="@dimen/hud_log_width"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="@dimen/spacing_md"
+        android:background="@drawable/bg_system_log"
+        android:elevation="@dimen/elevation_low"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/hud_top_bar"
+        android:layout_marginStart="@dimen/spacing_lg"
+        android:layout_marginTop="@dimen/spacing_md">
+
+        <!-- Header -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center_vertical"
+            android:layout_marginBottom="@dimen/spacing_xs">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="📟"
+                android:textSize="14sp"
+                android:layout_marginEnd="@dimen/spacing_xs"/>
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/hud_log_title"
+                android:textColor="@color/text_tertiary"
+                android:textSize="@dimen/text_xs"
+                android:fontFamily="monospace"
+                android:textStyle="bold"/>
+                
+            <View 
+                android:layout_width="0dp" 
+                android:layout_height="1dp" 
+                android:layout_weight="1"
+                android:background="@color/text_disabled"
+                android:layout_marginStart="@dimen/spacing_sm"
+                android:alpha="0.3"/>
+        </LinearLayout>
+
+        <!-- Log Content -->
+        <TextView
+            android:id="@+id/hud_log"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            tools:text="> 🚀 SYSTEM_INIT... OK\n> 🔗 NEURAL_LINK... ESTABLISHED\n> ⏳ WAITING FOR INPUT..."
+            android:textColor="@color/neon_green"
+            android:textSize="@dimen/text_sm"
+            android:fontFamily="monospace"
+            android:maxLines="6"
+            android:ellipsize="end"
+            android:lineSpacingExtra="3dp"
+            android:shadowColor="@color/neon_green_glow"
+            android:shadowRadius="2"/>
+            
+        <!-- Motivational Quote -->
+        <TextView
+            android:id="@+id/motivation_quote"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/spacing_sm"
+            android:text="💡 &quot;Code is poetry in motion!&quot;"
+            android:textColor="@color/aura_plasma"
+            android:textSize="10sp"
+            android:fontFamily="monospace"
+            android:fontStyle="italic"/>
+    </LinearLayout>
+
+    <!-- ═══════════════════════════════════════════════════════════════════
+         HELPER/MASCOT AREA - Bottom Left (above D-Pad)
+         ═══════════════════════════════════════════════════════════════════ -->
+    <FrameLayout
+        android:id="@+id/helper_area"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintBottom_toTopOf="@id/dpad_container"
+        android:layout_marginStart="@dimen/spacing_lg"
+        android:layout_marginBottom="@dimen/spacing_sm">
+        
+        <include layout="@layout/helper_mascot" />
+    </FrameLayout>
+
+    <!-- ═══════════════════════════════════════════════════════════════════
+         D-PAD CONTROLS - Bottom Left (Replaces Joystick) 🎮
+         ═══════════════════════════════════════════════════════════════════ -->
+    <GridLayout
+        android:id="@+id/dpad_container"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:columnCount="3"
+        android:rowCount="3"
+        android:layout_margin="@dimen/joystick_margin"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintStart_toStartOf="parent">
+
+        <!-- Row 1 -->
+        <Space android:layout_width="60dp" android:layout_height="60dp" />
+        <ImageButton
+            android:id="@+id/btn_up"
+            android:layout_width="60dp"
+            android:layout_height="60dp"
+            android:background="@drawable/btn_icon_circle"
+            android:src="@drawable/ic_play"
+            android:rotation="-90"
+            android:scaleType="centerInside"
+            android:padding="12dp"
+            app:tint="@color/aura_cyan"/>
+        <Space android:layout_width="60dp" android:layout_height="60dp" />
+
+        <!-- Row 2 -->
+        <ImageButton
+            android:id="@+id/btn_left"
+            android:layout_width="60dp"
+            android:layout_height="60dp"
+            android:background="@drawable/btn_icon_circle"
+            android:src="@drawable/ic_play"
+            android:rotation="180"
+            android:scaleType="centerInside"
+            android:padding="12dp"
+            app:tint="@color/aura_cyan"/>
+        <View
+            android:layout_width="60dp"
+            android:layout_height="60dp"
+            android:background="@drawable/bg_glow_circle"
+            android:backgroundTint="@color/aura_cyan_dim"/>
+        <ImageButton
+            android:id="@+id/btn_right"
+            android:layout_width="60dp"
+            android:layout_height="60dp"
+            android:background="@drawable/btn_icon_circle"
+            android:src="@drawable/ic_play"
+            android:scaleType="centerInside"
+            android:padding="12dp"
+            app:tint="@color/aura_cyan"/>
+
+        <!-- Row 3 -->
+        <Space android:layout_width="60dp" android:layout_height="60dp" />
+        <ImageButton
+            android:id="@+id/btn_down"
+            android:layout_width="60dp"
+            android:layout_height="60dp"
+            android:background="@drawable/btn_icon_circle"
+            android:src="@drawable/ic_play"
+            android:rotation="90"
+            android:scaleType="centerInside"
+            android:padding="12dp"
+            app:tint="@color/aura_cyan"/>
+        <Space android:layout_width="60dp" android:layout_height="60dp" />
+
+    </GridLayout>
+
+    <!-- ═══════════════════════════════════════════════════════════════════
+         HACK BUTTON - Bottom Right with Epic Styling 💥
+         ═══════════════════════════════════════════════════════════════════ -->
+    <LinearLayout
+        android:id="@+id/hack_button_container"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:gravity="center"
+        android:visibility="invisible"
+        android:layout_marginEnd="@dimen/spacing_xxl"
+        android:layout_marginBottom="@dimen/spacing_xxl"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent">
+
+        <Button
+            android:id="@+id/btn_hack"
+            android:layout_width="wrap_content"
+            android:layout_height="@dimen/btn_height_lg"
+            android:minWidth="160dp"
+            android:text="⚡ HACK"
+            android:textSize="@dimen/text_xl"
+            android:textColor="@color/text_primary"
+            android:textStyle="bold"
+            android:fontFamily="monospace"
+            android:letterSpacing="0.1"
+            android:background="@drawable/btn_hack"
+            android:paddingHorizontal="@dimen/spacing_xl"
+            android:contentDescription="@string/a11y_hack_button"/>
+
+        <TextView
+            android:id="@+id/hack_hint"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="🎯 BREACH DETECTED"
+            android:textColor="@color/aura_plasma"
+            android:textSize="@dimen/text_xs"
+            android:fontFamily="monospace"
+            android:layout_marginTop="@dimen/spacing_xs"/>
+    </LinearLayout>
+    
+    <!-- ═══════════════════════════════════════════════════════════════════
+         FLOATING XP GAIN POPUP (for animations) 💰
+         ═══════════════════════════════════════════════════════════════════ -->
+    <TextView
+        android:id="@+id/xp_gain_popup"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:background="@drawable/bg_xp_gain_popup"
+        android:paddingHorizontal="16dp"
+        android:paddingVertical="8dp"
+        android:text="+50 XP ⭐"
+        android:textColor="#FFD700"
+        android:textSize="20sp"
+        android:textStyle="bold"
+        android:fontFamily="monospace"
+        android:elevation="30dp"
+        android:visibility="gone"
+        app:layout_constraintBottom_toTopOf="@id/hack_button_container"
+        app:layout_constraintEnd_toEndOf="parent"
+        android:layout_marginEnd="60dp"
+        android:layout_marginBottom="20dp"/>
+
+    <!-- ═══════════════════════════════════════════════════════════════════
+         START SCREEN OVERLAY - Full Screen Gaming Launch 🚀
+         ═══════════════════════════════════════════════════════════════════ -->
+    <FrameLayout
+        android:id="@+id/start_screen"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="@drawable/bg_start_screen"
+        android:clickable="true"
+        android:focusable="true"
+        android:elevation="@dimen/elevation_modal">
+
+        <!-- Decorative grid lines (background) -->
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:background="@drawable/bg_scanlines"
+            android:alpha="0.3"/>
+
+        <!-- Main Content -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center"
+            android:gravity="center"
+            android:orientation="vertical"
+            android:padding="@dimen/spacing_xxl">
+
+            <!-- Logo Icon with Glow -->
+            <FrameLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="@dimen/spacing_xl">
+
+                <!-- Glow backdrop -->
+                <View
+                    android:layout_width="140dp"
+                    android:layout_height="140dp"
+                    android:layout_gravity="center"
+                    android:background="@drawable/bg_level_up_badge"
+                    android:alpha="0.5"/>
+
+                <TextView
+                    android:id="@+id/start_logo"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="center"
+                    android:text="🎮"
+                    android:textSize="64sp"/>
+            </FrameLayout>
+
+            <!-- Title -->
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/start_title"
+                android:textColor="@color/aura_cyan"
+                android:textSize="@dimen/text_display"
+                android:letterSpacing="0.2"
+                android:textStyle="bold"
+                android:fontFamily="monospace"
+                android:shadowColor="@color/aura_cyan_glow"
+                android:shadowRadius="15"
+                android:gravity="center"/>
+
+            <!-- Tagline with Emoji -->
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/spacing_sm"
+                android:text="⚔️ Master the Code. Conquer the System. 🏆"
+                android:textColor="@color/text_secondary"
+                android:textSize="@dimen/text_md"
+                android:fontFamily="monospace"
+                android:letterSpacing="0.05"
+                android:gravity="center"/>
+                
+            <!-- Learning Badge -->
+            <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/spacing_lg"
+                android:background="@drawable/bg_hint_card"
+                android:padding="12dp"
+                android:gravity="center"
+                android:orientation="horizontal">
+                
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="🧠"
+                    android:textSize="18sp"
+                    android:layout_marginEnd="8dp"/>
+                    
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Learn Java • Have Fun • Level Up!"
+                    android:textColor="#FFE600"
+                    android:textSize="12sp"
+                    android:fontFamily="monospace"
+                    android:textStyle="bold"/>
+            </LinearLayout>
+
+            <!-- Subtitle / Status -->
+            <TextView
+                android:id="@+id/start_subtitle"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/spacing_xxl"
+                android:text="✨ NEURAL LINK READY ✨"
+                android:textColor="@color/neon_green"
+                android:textSize="@dimen/text_sm"
+                android:fontFamily="monospace"
+                android:letterSpacing="0.15"/>
+
+            <!-- Initialize Button - More Game-like -->
+            <Button
+                android:id="@+id/btn_initialize"
+                android:layout_width="@dimen/start_btn_width"
+                android:layout_height="@dimen/btn_height_lg"
+                android:layout_marginTop="@dimen/spacing_xl"
+                android:text="🚀 START ADVENTURE"
+                android:textColor="@color/btn_primary_text"
+                android:textSize="@dimen/text_lg"
+                android:textStyle="bold"
+                android:fontFamily="monospace"
+                android:letterSpacing="0.05"
+                android:background="@drawable/btn_primary"
+                android:elevation="@dimen/elevation_high"
+                android:stateListAnimator="@null"/>
+                
+            <!-- Fun Stats Preview -->
+            <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/spacing_xl"
+                android:orientation="horizontal"
+                android:gravity="center">
+                
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="🎯 50+ Puzzles"
+                    android:textColor="@color/text_tertiary"
+                    android:textSize="11sp"
+                    android:fontFamily="monospace"
+                    android:layout_marginEnd="16dp"/>
+                    
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="⭐ 6 Ranks"
+                    android:textColor="@color/text_tertiary"
+                    android:textSize="11sp"
+                    android:fontFamily="monospace"
+                    android:layout_marginEnd="16dp"/>
+                    
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="🗺️ 3 Sectors"
+                    android:textColor="@color/text_tertiary"
+                    android:textSize="11sp"
+                    android:fontFamily="monospace"/>
+            </LinearLayout>
+
+            <!-- Version -->
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/spacing_xxxl"
+                android:text="v2.0.26 • Learn with Fun Edition 🎉"
+                android:textColor="@color/text_disabled"
+                android:textSize="@dimen/text_xs"
+                android:fontFamily="monospace"/>
+        </LinearLayout>
+    </FrameLayout>
+
+</androidx.constraintlayout.widget.ConstraintLayout>

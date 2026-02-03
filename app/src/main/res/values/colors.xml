@@ -1,0 +1,185 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- ═══════════════════════════════════════════════════════════════════
+         WAR OF JAVA - AURA SENTINEL THEME 🤖
+         Based on AS-2026-X1 Guardian Class Profile
+         ═══════════════════════════════════════════════════════════════════ -->
+
+    <!-- ─────────────────────────────────────────────────────────────────
+         AURA SENTINEL PALETTE
+         ───────────────────────────────────────────────────────────────── -->
+    <color name="aura_chrome">#E8E9EB</color> <!-- Chrome-Titanium Alloy -->
+    <color name="aura_silver">#C0C0C0</color> <!-- Metallic Silver Plating -->
+    <color name="aura_cyan">#00FFFF</color>   <!-- Cyan Glow Accents (85%) -->
+    <color name="aura_cyan_dim">#00B8B8</color>
+    <color name="aura_cyan_glow">#D900FFFF</color> <!-- High Intensity Glow -->
+    <color name="aura_cyan_bright">#E0FFFF</color> <!-- Added missing color -->
+    
+    <color name="aura_plasma">#FF00FF</color> <!-- Plasma-Holographic Core -->
+    <color name="aura_hologram">#8000FFFF</color> <!-- Holographic Cloak (Semi-transparent) -->
+    
+    <color name="env_sunset">#FFB347</color>  <!-- Sunset / Golden Hour -->
+    <color name="env_golden">#FFD700</color>  <!-- Golden Hour Highlight -->
+
+    <!-- ─────────────────────────────────────────────────────────────────
+         STANDARD CYBER PALETTE (Retained for compatibility)
+         ───────────────────────────────────────────────────────────────── -->
+    <color name="cyber_cyan">@color/aura_cyan</color>
+    <color name="cyber_cyan_bright">@color/aura_cyan_bright</color>
+    <color name="cyber_cyan_dim">@color/aura_cyan_dim</color>
+    <color name="cyber_cyan_glow">@color/aura_cyan_glow</color>
+
+    <color name="cyber_magenta">@color/aura_plasma</color>
+    <color name="cyber_magenta_bright">#FF77FF</color>
+    <color name="cyber_magenta_dim">#CC00CC</color>
+    <color name="cyber_magenta_glow">#50FF00FF</color>
+
+    <color name="cyber_purple">#A855F7</color>
+    <color name="cyber_purple_bright">#C084FC</color>
+    <color name="cyber_purple_dim">#7C3AED</color>
+    <color name="cyber_purple_glow">#50A855F7</color>
+
+    <color name="cyber_blue">#00D4FF</color>
+    <color name="cyber_blue_bright">#66E5FF</color>
+    <color name="cyber_blue_dim">#0099CC</color>
+
+    <color name="neon_green">#00FF7F</color>
+    <color name="neon_green_bright">#7AFF5C</color>
+    <color name="neon_green_dim">#00CC66</color>
+    <color name="neon_green_glow">#5000FF7F</color>
+
+    <color name="neon_yellow">@color/env_golden</color>
+    <color name="neon_yellow_bright">#FFFF66</color>
+    <color name="neon_yellow_dim">#CCCC00</color>
+    <color name="neon_yellow_glow">#50FFFF00</color>
+
+    <color name="neon_orange">@color/env_sunset</color>
+    <color name="neon_orange_bright">#FF9166</color>
+    <color name="neon_orange_dim">#CC5529</color>
+
+    <color name="neon_red">#FF3366</color>
+    <color name="neon_red_bright">#FF6B8A</color>
+    <color name="neon_red_dim">#CC2952</color>
+    <color name="neon_red_glow">#50FF3366</color>
+    
+    <color name="gold">@color/env_golden</color>
+    <color name="gold_bright">#FFEC8B</color>
+    <color name="gold_dim">#DAA520</color>
+    <color name="gold_glow">#60FFD700</color>
+    
+    <color name="fire_red">#FF4500</color>
+    <color name="fire_orange">@color/env_sunset</color>
+    <color name="fire_yellow">@color/env_golden</color>
+    <color name="fire_glow">#60FF4500</color>
+
+    <!-- ─────────────────────────────────────────────────────────────────
+         BACKGROUND COLORS - Dark Theme Foundation
+         ───────────────────────────────────────────────────────────────── -->
+    <color name="bg_void">#050505</color>
+    <color name="bg_deep">#0A0B10</color> <!-- Cybernetic Metropolis Dark -->
+    <color name="bg_dark">#101218</color>
+    <color name="bg_surface">#181A20</color>
+    <color name="bg_elevated">#20222A</color>
+    <color name="bg_card">#282A32</color>
+    <color name="bg_input">#1A1A25</color>
+    <color name="bg_hover">#30323A</color>
+
+    <!-- Transparent Overlays -->
+    <color name="overlay_dark">#E6000000</color>
+    <color name="overlay_medium">#CC000000</color>
+    <color name="overlay_light">#99000000</color>
+    <color name="overlay_subtle">#66000000</color>
+
+    <!-- Glass/Blur Effect Colors -->
+    <color name="glass_bg">#99181A20</color>
+    <color name="glass_border">@color/aura_cyan</color>
+    <color name="glass_highlight">#33FFFFFF</color>
+
+    <!-- ─────────────────────────────────────────────────────────────────
+         TEXT COLORS
+         ───────────────────────────────────────────────────────────────── -->
+    <color name="text_primary">@color/aura_chrome</color>
+    <color name="text_secondary">@color/aura_silver</color>
+    <color name="text_tertiary">#808080</color>
+    <color name="text_disabled">#404040</color>
+    <color name="text_code">#E6EDF3</color>
+    <color name="text_highlight">@color/aura_cyan</color>
+
+    <!-- ─────────────────────────────────────────────────────────────────
+         UI STATE COLORS
+         ───────────────────────────────────────────────────────────────── -->
+    <color name="success">@color/neon_green</color>
+    <color name="success_bg">#1A00FF7F</color>
+    <color name="warning">@color/env_golden</color>
+    <color name="warning_bg">#1AFFFF00</color>
+    <color name="error">@color/neon_red</color>
+    <color name="error_bg">#1AFF3366</color>
+    <color name="info">@color/aura_cyan</color>
+    <color name="info_bg">#1A00FFFF</color>
+
+    <!-- ─────────────────────────────────────────────────────────────────
+         BUTTON COLORS
+         ───────────────────────────────────────────────────────────────── -->
+    <color name="btn_primary_bg">@color/aura_cyan</color>
+    <color name="btn_primary_pressed">@color/aura_cyan_dim</color>
+    <color name="btn_primary_text">#000000</color>
+
+    <color name="btn_secondary_bg">@color/bg_surface</color>
+    <color name="btn_secondary_border">@color/aura_cyan</color>
+    <color name="btn_secondary_pressed">@color/bg_elevated</color>
+    <color name="btn_secondary_text">@color/aura_cyan</color>
+
+    <color name="btn_danger_bg">@color/neon_red</color>
+    <color name="btn_danger_pressed">@color/neon_red_dim</color>
+    <color name="btn_danger_text">#FFFFFF</color>
+
+    <color name="btn_success_bg">@color/neon_green</color>
+    <color name="btn_success_pressed">@color/neon_green_dim</color>
+    <color name="btn_success_text">#000000</color>
+
+    <color name="btn_disabled_bg">@color/bg_input</color>
+    <color name="btn_disabled_text">@color/text_disabled</color>
+
+    <!-- ─────────────────────────────────────────────────────────────────
+         CODE SYNTAX HIGHLIGHTING
+         ───────────────────────────────────────────────────────────────── -->
+    <color name="code_keyword">@color/aura_plasma</color>
+    <color name="code_string">@color/env_golden</color>
+    <color name="code_number">@color/cyber_purple</color>
+    <color name="code_comment">@color/text_tertiary</color>
+    <color name="code_function">@color/neon_green</color>
+    <color name="code_variable">@color/aura_cyan</color>
+    <color name="code_operator">@color/aura_plasma</color>
+    <color name="code_bracket">@color/aura_chrome</color>
+    <color name="code_blank">@color/env_sunset</color>
+
+    <!-- ─────────────────────────────────────────────────────────────────
+         RANK COLORS
+         ───────────────────────────────────────────────────────────────── -->
+    <color name="rank_script_kiddie">@color/aura_silver</color>
+    <color name="rank_debugger">@color/neon_green</color>
+    <color name="rank_hacker">@color/aura_cyan</color>
+    <color name="rank_warrior">@color/cyber_purple</color>
+    <color name="rank_architect">@color/env_sunset</color>
+    <color name="rank_ai_god">@color/aura_plasma</color>
+
+    <!-- ─────────────────────────────────────────────────────────────────
+         JOYSTICK / D-PAD COLORS
+         ───────────────────────────────────────────────────────────────── -->
+    <color name="joystick_base">#3300FFFF</color>
+    <color name="joystick_base_border">@color/aura_cyan</color>
+    <color name="joystick_thumb">@color/aura_cyan</color>
+    <color name="joystick_thumb_center">@color/aura_chrome</color>
+    <color name="joystick_active">@color/aura_cyan_bright</color>
+
+    <!-- ─────────────────────────────────────────────────────────────────
+         LEGACY COMPATIBILITY
+         ───────────────────────────────────────────────────────────────── -->
+    <color name="purple_200">#FFBB86FC</color>
+    <color name="purple_500">#FF6200EE</color>
+    <color name="purple_700">#FF3700B3</color>
+    <color name="teal_200">#FF03DAC5</color>
+    <color name="teal_700">#FF018786</color>
+    <color name="black">#FF000000</color>
+    <color name="white">#FFFFFFFF</color>
+</resources>

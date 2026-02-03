@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout 
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:padding="20dp"
+    android:background="#121212">
+
+    <!-- Robot Name -->
+    <TextView
+        android:id="@+id/robotName"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Aura Sentinel"
+        android:textColor="#00FFFF"
+        android:textSize="24sp"
+        android:textStyle="bold"
+        android:fontFamily="monospace"/>
+
+    <!-- Power Level Bar -->
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="POWER CORE"
+        android:textColor="#808080"
+        android:textSize="12sp"
+        android:layout_marginTop="16dp"
+        android:fontFamily="monospace"/>
+
+    <ProgressBar
+        android:id="@+id/powerBar"
+        style="?android:attr/progressBarStyleHorizontal"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:progress="100"
+        android:progressTint="#00E5FF"
+        android:layout_marginTop="4dp"/>
+
+    <!-- Robot Visual Representation (Placeholder for Asset) -->
+    <FrameLayout
+        android:layout_width="200dp"
+        android:layout_height="200dp"
+        android:layout_gravity="center"
+        android:layout_marginTop="32dp">
+        
+        <!-- Glow Effect Background -->
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:background="@drawable/glow_effect"
+            android:alpha="0.5"/>
+            
+        <!-- Robot Avatar Text (Temporary) -->
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center"
+            android:text="🤖"
+            android:textSize="80sp"/>
+    </FrameLayout>
+
+    <!-- Controls -->
+    <Button
+        android:id="@+id/btnStaff"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="ACTIVATE ENERGY STAFF"
+        android:layout_marginTop="40dp"
+        android:backgroundTint="#263238"
+        android:textColor="#00FFFF"
+        android:fontFamily="monospace"
+        android:textStyle="bold"/>
+        
+    <TextView
+        android:id="@+id/statusLog"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="16dp"
+        android:text="> System Online..."
+        android:textColor="#00FF7F"
+        android:fontFamily="monospace"
+        android:textSize="12sp"/>
+
+</LinearLayout>

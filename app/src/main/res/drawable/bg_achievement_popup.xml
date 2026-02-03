@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Achievement Popup - Celebration Glass Card -->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- Rainbow outer glow -->
+    <item android:bottom="-8dp" android:left="-8dp" android:right="-8dp" android:top="-8dp">
+        <shape android:shape="rectangle">
+            <corners android:radius="28dp"/>
+            <gradient
+                android:angle="45"
+                android:startColor="#40FFD700"
+                android:centerColor="#4000FF88"
+                android:endColor="#40FF00FF"
+                android:type="sweep"/>
+        </shape>
+    </item>
+    
+    <!-- Golden border glow -->
+    <item android:bottom="-4dp" android:left="-4dp" android:right="-4dp" android:top="-4dp">
+        <shape android:shape="rectangle">
+            <corners android:radius="24dp"/>
+            <solid android:color="#60FFD700"/>
+        </shape>
+    </item>
+    
+    <!-- Main body with gold gradient -->
+    <item>
+        <shape android:shape="rectangle">
+            <corners android:radius="20dp"/>
+            <gradient
+                android:angle="135"
+                android:startColor="#1A1520"
+                android:centerColor="#251A30"
+                android:endColor="#1A1A28"
+                android:type="linear"/>
+        </shape>
+    </item>
+    
+    <!-- Golden border -->
+    <item>
+        <shape android:shape="rectangle">
+            <corners android:radius="20dp"/>
+            <stroke android:width="3dp" android:color="#FFD700"/>
+        </shape>
+    </item>
+    
+    <!-- Sparkle highlight top -->
+    <item android:left="8dp" android:right="8dp" android:top="4dp">
+        <shape android:shape="rectangle">
+            <corners android:topLeftRadius="16dp" android:topRightRadius="16dp"/>
+            <gradient
+                android:angle="270"
+                android:startColor="#50FFD700"
+                android:centerColor="#20FFFFFF"
+                android:endColor="#00FFFFFF"
+                android:type="linear"/>
+            <size android:height="40dp"/>
+        </shape>
+    </item>
+</layer-list>

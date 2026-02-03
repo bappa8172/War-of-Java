@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Correct Answer - Success Glow -->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- Bright green glow -->
+    <item android:bottom="-6dp" android:left="-6dp" android:right="-6dp" android:top="-6dp">
+        <shape android:shape="rectangle">
+            <corners android:radius="16dp"/>
+            <solid android:color="#5039FF14"/>
+        </shape>
+    </item>
+    
+    <!-- Main body -->
+    <item>
+        <shape android:shape="rectangle">
+            <corners android:radius="12dp"/>
+            <gradient
+                android:angle="135"
+                android:startColor="#102010"
+                android:endColor="#081808"
+                android:type="linear"/>
+        </shape>
+    </item>
+    
+    <!-- Green border -->
+    <item>
+        <shape android:shape="rectangle">
+            <corners android:radius="12dp"/>
+            <stroke android:width="3dp" android:color="#39FF14"/>
+        </shape>
+    </item>
+</layer-list>

@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Modern Gradient Background for Cards/Panels -->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- Base shadow layer -->
+    <item>
+        <shape android:shape="rectangle">
+            <corners android:radius="@dimen/radius_lg"/>
+            <solid android:color="#40000000"/>
+        </shape>
+    </item>
+    
+    <!-- Main gradient background -->
+    <item android:bottom="2dp" android:left="1dp" android:right="1dp" android:top="1dp">
+        <shape android:shape="rectangle">
+            <corners android:radius="@dimen/radius_lg"/>
+            <gradient
+                android:angle="135"
+                android:startColor="@color/bg_card"
+                android:centerColor="@color/bg_surface"
+                android:endColor="@color/bg_dark"
+                android:type="linear"/>
+        </shape>
+    </item>
+    
+    <!-- Subtle top highlight (glass effect) -->
+    <item android:bottom="0dp" android:left="2dp" android:right="2dp" android:top="2dp">
+        <shape android:shape="rectangle">
+            <corners android:radius="@dimen/radius_md"/>
+            <gradient
+                android:angle="270"
+                android:startColor="@color/glass_highlight"
+                android:endColor="#00FFFFFF"
+                android:type="linear"/>
+            <size android:height="40dp"/>
+        </shape>
+    </item>
+    
+    <!-- Neon border glow -->
+    <item>
+        <shape android:shape="rectangle">
+            <corners android:radius="@dimen/radius_lg"/>
+            <stroke 
+                android:width="@dimen/border_thin"
+                android:color="@color/glass_border"/>
+        </shape>
+    </item>
+</layer-list>
